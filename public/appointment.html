@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Book Appointment</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .step-container { margin-top: 20px; }
+    .doctor-card { 
+      border: 1px solid #e0e0e0; 
+      border-radius: 8px; 
+      padding: 16px; 
+      margin-bottom: 15px;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: white;
+    }
+    .doctor-card:hover { border-color: #64b5f6; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+    .doctor-card.selected { border-color: #1976d2; background-color: #f0f7ff; }
+    .doc-name { font-size: 18px; font-weight: bold; margin: 0 0 5px 0; color: #1565c0; }
+    .doc-spec { font-size: 14px; color: #607d8b; margin: 0 0 10px 0; font-weight: 500;}
+    .doc-info { font-size: 13px; color: #546e7a; margin: 3px 0; display: flex; align-items: center;}
+    .doc-info i { margin-right: 8px; width: 14px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <header class="main-header">
+      <h1>Book Appointment</h1>
+      <nav id="nav-menu" class="nav-menu">
+        <button id="back-btn">Back to Results</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="appointment-section">
+        <div class="card">
+          <h2>Schedule Your Consult</h2>
+          <p class="small-text">Follow the steps below to book your appointment with a specialist.</p>
+          
+          <div id="step-1" class="step-container">
+            <h3>Step 1: Select Your District</h3>
+            <div class="form">
+              <label for="district-select">District (Tamil Nadu)</label>
+              <select id="district-select" required>
+                <option value="">Select your district</option>
+                <!-- Filled via JS -->
+              </select>
+            </div>
+          </div>
+
+          <div id="step-2" class="step-container hidden">
+            <h3>Step 2: Select a Doctor</h3>
+            <p class="small-text" id="doctor-status-msg">Fetching doctors...</p>
+            <div id="doctors-list"></div>
+          </div>
+
+          <div id="step-3" class="step-container hidden">
+            <h3>Step 3: Select Appointment Date</h3>
+            <div class="form">
+              <label for="appointment-date">Appointment Date</label>
+              <input type="date" id="appointment-date" required />
+              
+              <button id="confirm-appointment-btn" class="primary-btn">🔵 Confirm Appointment</button>
+              <p id="booking-error" class="error-text"></p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="appointment.js"></script>
+</body>
+</html>

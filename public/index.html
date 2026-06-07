@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Stress Level Prediction</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-container">
+    <header class="main-header">
+      <h1>Stress Level Prediction</h1>
+      <nav id="nav-menu" class="nav-menu hidden">
+        <button data-section="home">Home</button>
+        <button data-section="profile">Profile</button>
+        <button data-section="assessment">Stress Assessment</button>
+        <button data-section="history">Stress History</button>
+        <button id="logout-btn">Logout</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="auth-section">
+        <div class="card">
+          <h2>Welcome</h2>
+          <p class="subtitle">A moment of peace starts here.</p>
+          <p class="small-text">
+            Chronic stress can silently affect your mind and body. Take a few minutes to understand your current stress level and receive simple, practical recommendations.
+          </p>
+          <div class="tabs">
+            <button id="tab-login" class="tab active">Login</button>
+            <button id="tab-register" class="tab">Register</button>
+          </div>
+
+          <form id="login-form" class="form">
+            <label>Email</label>
+            <input type="email" id="login-email" required />
+            <label>Password</label>
+            <input type="password" id="login-password" required />
+            <button type="submit" class="primary-btn">Login</button>
+            <p id="login-error" class="error-text"></p>
+          </form>
+
+          <form id="register-form" class="form hidden">
+            <label>Name</label>
+            <input type="text" id="reg-name" required />
+            <label>Email</label>
+            <input type="email" id="reg-email" required />
+            <label>Password</label>
+            <input type="password" id="reg-password" required minlength="6" />
+            <button type="submit" class="primary-btn">Register</button>
+            <p id="register-error" class="error-text"></p>
+          </form>
+        </div>
+      </section>
+
+      <section id="home-section" class="hidden">
+        <div class="hero">
+          <div class="hero-overlay">
+            <h2>A moment of peace starts here.</h2>
+            <p>
+              Stress is a natural response, but when it becomes constant it can impact sleep, focus, relationships, and long-term health.
+              This tool helps you understand your current stress pattern and offers gentle, practical steps to restore balance.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="profile-section" class="hidden">
+        <div class="card">
+          <h2>Your Profile</h2>
+          <form id="profile-form" class="form">
+            <label>Name</label>
+            <input type="text" id="profile-name" required />
+
+            <label>Age (18–60)</label>
+            <input type="number" id="profile-age" min="18" max="60" required />
+
+            <label>Gender</label>
+            <select id="profile-gender" required>
+              <option value="">Select</option>
+              <option>Male</option>
+              <option>Female</option>
+              <option>Other</option>
+            </select>
+
+            <label>Occupation</label>
+            <select id="profile-occupation" required>
+              <option value="">Select</option>
+              <option>Student</option>
+              <option>IT Employee</option>
+              <option>Government Employee</option>
+              <option>Freelancer</option>
+              <option>Self Employed</option>
+              <option>Daily Wages Worker</option>
+            </select>
+
+            <label>Email for Stress Report</label>
+            <input type="email" id="profile-report-email" required />
+
+            <button type="submit" class="primary-btn">Save Profile</button>
+            <p id="profile-message" class="info-text"></p>
+          </form>
+        </div>
+      </section>
+
+      <section id="assessment-section" class="hidden">
+        <div class="card">
+          <h2>Stress Assessment</h2>
+          <p class="small-text">
+            Answer each question on a scale from <strong>1 (Very Low)</strong> to <strong>5 (Very High)</strong>.
+          </p>
+
+          <form id="assessment-form" class="form">
+            <div id="questions-container"></div>
+
+            <label>Typing Reflection (30–35 characters, alphabets and spaces only)</label>
+            <textarea id="typing-input" rows="2" maxlength="40"></textarea>
+            <p id="typing-hint" class="small-text">Suggested: "I feel calm and positive every day" (30–35 characters, letters and spaces only).</p>
+            <p id="typing-error" class="error-text"></p>
+
+            <button type="submit" class="primary-btn">Predict Stress Level</button>
+            <p id="assessment-error" class="error-text"></p>
+          </form>
+        </div>
+
+        <div id="result-card" class="card hidden">
+          <h2>Your Stress Result</h2>
+          <p id="result-date" class="small-text"></p>
+          <p id="result-level" class="result-level"></p>
+          <div class="progress-wrapper">
+            <div class="progress-label">
+              <span>Stress Percentage</span>
+              <span id="result-percentage-text"></span>
+            </div>
+            <div class="progress-bar">
+              <div id="result-progress" class="progress-fill"></div>
+            </div>
+          </div>
+          <canvas id="trend-chart" height="120"></canvas>
+          <h3>Recommendations</h3>
+          <pre id="result-recommendations" class="recommendations"></pre>
+          
+          <div id="appointment-suggestion" class="hidden appointment-cta">
+            <p class="supportive-sentence">
+              Your stress level is above 50%. It would be beneficial to consult a doctor and consider professional treatment for better well-being.
+            </p>
+            <button id="book-appointment-btn" class="primary-btn appointment-btn">🔵 Book Appointment with Doctor</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="history-section" class="hidden">
+        <div class="card">
+          <h2>Stress History</h2>
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Stress Level</th>
+                <th>Percentage</th>
+                <th>Summary</th>
+              </tr>
+            </thead>
+            <tbody id="history-body"></tbody>
+          </table>
+          <canvas id="history-chart" height="140"></canvas>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
+
